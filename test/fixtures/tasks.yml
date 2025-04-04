@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyText
+  project: one
+  start_data: 2025-04-04
+  due_date: 2025-04-04
+
+two:
+  title: MyText
+  project: two
+  start_data: 2025-04-04
+  due_date: 2025-04-04

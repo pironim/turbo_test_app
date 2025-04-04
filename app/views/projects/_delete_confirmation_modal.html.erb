@@ -1,0 +1,21 @@
+<div data-controller="modal">
+  <button data-action="modal#open" class="text-xs bg-red-300 text-white px-2 py-2 mt-8 rounded">
+    <%= image_tag "delete.svg", class: "w-2 h-2" %>
+  </button>
+
+  <!-- Modal -->
+  <div data-modal-target="modal" class="fixed inset-0 flex items-center justify-center bg-black/50 hidden">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+      <h2 class="text-xl font-bold">Delete Project</h2>
+      <p class="mb-8"><%= object.name %></p>
+
+      <%= link_to "Delete",
+        project_path(object.id),
+        data: { "turbo-method": :delete, action: "modal#close" },
+        class: "mt-4 bg-red-500 text-white px-4 py-2 mr-8 rounded" %>
+      <a data-action="modal#close" class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+        Cancel
+      </a>
+    </div>
+  </div>
+</div>

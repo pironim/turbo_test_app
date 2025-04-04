@@ -1,0 +1,12 @@
+<%= turbo_frame_tag project do %>
+  <div class="m-4 p-4 bg-gradient-to-r from-blue-500 to-blue-100">
+    <%= link_to(
+      project_tasks_path(project_id: project),
+      class: 'block',
+      data: { turbo_stream: true, turbo_frame: "project_tasks_content" }) do %>
+      <strong>Project:</strong>
+      <%= project.name %>
+    <% end %>
+    <%= render 'delete_confirmation_modal', object: project %>
+  </div>
+<% end %>

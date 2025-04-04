@@ -1,0 +1,15 @@
+<% content_for :name, "Projects" %>
+
+<div class="container flex flex-row mx-auto p-6">
+  <div class="max-h-100 p-4 overflow-x-auto">
+    <div class="w-full align-center">
+      <%== pagy_nav @pagy %>
+    </div>
+    <% @projects.each do |project| %>
+      <%= render project %>
+    <% end %>
+  </div>
+
+  <%= render 'tasks_section' %>
+</div>
+

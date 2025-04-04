@@ -1,9 +1,30 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# db/seeds.rb
+
+Project.destroy_all
+
+sample_project_names = [
+  "Build Feature",
+  "Bug Fix",
+  "Test Coverage",
+  "Write Documentation",
+  "Deploy",
+  "Performance Issue",
+  "A/B Testing",
+  "Dependencies Update",
+  "IE11 Issue"
+]
+
+task_dates = (10.months.ago.to_date..Date.today).to_a
+
+(1..120).each do |project_number|
+  project = Project.build(name: "#{sample_project_names.sample} #{project_number}")
+
+  25.times do |i|
+    project.tasks.build(title: "Task #{project_number}-#{i + 1}", start_date: task_dates.sample)
+  end
+
+  project.save!
+end
+
+
+puts "Seeded #{Project.count} projects!"

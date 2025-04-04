@@ -1,0 +1,8 @@
+<%= turbo_stream.remove @project %>
+
+<turbo-stream action="replace" target="project_tasks_<%= @project.id %>">
+  <template>
+    <%= render 'projects/tasks_section' %>
+  </template> 
+</turbo-stream>
+

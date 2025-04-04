@@ -1,0 +1,22 @@
+<div data-controller="modal" class="inline">
+  <!-- Button to Open Modal -->
+  <button data-action="modal#open" class="bg-red-300 text-white px-4 py-2 mt-4 rounded">
+    <%= image_tag "delete.svg", class: "w-4 h-4" %>
+  </button>
+
+  <!-- Modal -->
+  <div data-modal-target="modal" class="fixed inset-0 flex items-center justify-center bg-black/50 hidden">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+      <h2 class="text-xl font-bold">Delete This Task</h2>
+      <p class="mb-8"><%= object.title %></p>
+      
+      <%= link_to "Delete",
+        task_path(object.id),
+        data: { turbo_method: :delete, action: "modal#close" },
+        class: "mt-4 bg-red-500 text-white px-4 py-2 mr-8 rounded" %>
+      <a data-action="modal#close" class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+        Cancel
+      </a>
+    </div>
+  </div>
+</div>

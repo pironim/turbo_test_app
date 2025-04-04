@@ -1,0 +1,8 @@
+<%= turbo_frame_tag "project_tasks_content" do %>
+  <div>
+    <%== pagy_nav @pagy %>
+  </div>
+  <div id="project_tasks_<%= @project.id %>" class="w-full flex flex-row flex-wrap">
+    <%= render @tasks %>
+  </div>
+<% end %>

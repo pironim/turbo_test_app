@@ -10,5 +10,30 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 0) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_05_110839) do
+  create_table "projects", force: :cascade do |t|
+    t.text "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "tasks", force: :cascade do |t|
+    t.text "title"
+    t.integer "project_id", null: false
+    t.date "start_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "parent_task_id"
+    t.index ["parent_task_id"], name: "index_tasks_on_parent_task_id"
+    t.index ["project_id"], name: "index_tasks_on_project_id"
+  end
+
+  create_table "tasks_tasks", id: false, force: :cascade do |t|
+    t.integer "task_id", null: false
+    t.integer "related_task_id", null: false
+    t.index ["related_task_id"], name: "index_tasks_tasks_on_related_task_id"
+    t.index ["task_id"], name: "index_tasks_tasks_on_task_id"
+  end
+
+  add_foreign_key "tasks", "projects"
 end

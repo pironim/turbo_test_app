@@ -1,0 +1,5 @@
+<%= turbo_frame_tag @task do %>
+  <div class="m-4 p-2 bg-green-200">
+    <%= render "form", task: @task %>
+  </div>
+<% end %>
