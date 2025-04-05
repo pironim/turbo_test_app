@@ -19,7 +19,8 @@ task_dates = (10.months.ago.to_date..Date.today).to_a
 (1..120).each do |project_number|
   project = Project.build(name: "#{sample_project_names.sample} #{project_number}")
 
-  25.times do |i|
+  35.times do |i|
+    # simulate expired, non-eppired via task_dates array
     project.tasks.build(title: "Task #{project_number}-#{i + 1}", start_date: task_dates.sample)
   end
 
